@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright (c) 2026 Verity. Licensed under the MIT License.
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Magento\Framework\Session\SessionStartChecker">
+        <plugin name="verity_storefront_no_session_for_visitor_sync"
+                type="Verity\Storefront\Plugin\NoSessionForVisitorSync"/>
+    </type>
+    <type name="Magento\Framework\App\PageCache\Version">
+        <plugin name="verity_storefront_no_content_version_for_visitor_sync"
+                type="Verity\Storefront\Plugin\NoContentVersionForVisitorSync"/>
+    </type>
+</config>

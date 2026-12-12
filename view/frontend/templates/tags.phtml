@@ -1,0 +1,48 @@
+<?php
+/**
+ * Copyright (c) 2026 Verity. Licensed under the MIT License.
+ */
+
+/**
+ * With the Pixel: the personalisation anti-flicker rule and stub (ADR-0693; fixed
+ * strings, their hashes whitelisted for CSP), the Pixel queue stub, the Pixel tag.
+ * Then the site-search loader. The Pixel reads the first script[data-site] when
+ * currentScript is unavailable, so the order matters.
+ * Attribute names come from TagAttributes' closed lists, never from config;
+ * every value is attribute-escaped. data-server-cookie (the store's visitor sync
+ * path, Controller/Visitor/Sync.php) and then data-vrt-no-code (custom code stays
+ * off on checkout and account pages, ADR-0688 D6) come last on the Pixel tag.
+ *
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+
+use Verity\Storefront\Model\TagAttributes;
+
+/** @var \Verity\Storefront\ViewModel\Tags $viewModel */
+$viewModel = $block->getData('view_model');
+$pixel = $viewModel->getPixelTag();
+$search = $viewModel->getSearchTag();
+?>
+<?php if ($pixel !== null): ?>
+<style><?= /* @noEscape */ $viewModel->getSlotCss() ?></style>
+<script><?= /* @noEscape */ $viewModel->getSlotStub() ?></script>
+<script><?= /* @noEscape */ $viewModel->getPixelStub() ?></script>
+<script async src="<?= $escaper->escapeUrl($pixel['src']) ?>"<?php
+foreach (array_merge(
+    TagAttributes::PIXEL_ATTRIBUTE_NAMES,
+    [TagAttributes::PIXEL_SERVER_COOKIE_ATTRIBUTE_NAME, TagAttributes::PIXEL_NO_CODE_ATTRIBUTE_NAME]
+) as $name):
+    if (isset($pixel['attributes'][$name])):
+        ?> <?= /* @noEscape */ $name ?>="<?= $escaper->escapeHtmlAttr($pixel['attributes'][$name]) ?>"<?php
+    endif;
+endforeach; ?>></script>
+<?php endif; ?>
+<?php if ($search !== null): ?>
+<script async referrerpolicy="no-referrer" src="<?= $escaper->escapeUrl($search['src']) ?>"<?php
+foreach (TagAttributes::SEARCH_ATTRIBUTE_NAMES as $name):
+    if (isset($search['attributes'][$name])):
+        ?> <?= /* @noEscape */ $name ?>="<?= $escaper->escapeHtmlAttr($search['attributes'][$name]) ?>"<?php
+    endif;
+endforeach; ?>></script>
+<?php endif; ?>

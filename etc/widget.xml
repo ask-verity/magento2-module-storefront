@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+/**
+ * Copyright (c) 2026 Verity. Licensed under the MIT License.
+ *
+ * The personalisation slot and variant (ADR-0693). Usable in Page Builder, in CMS
+ * content and through Content > Widgets. The CMS block is chosen with Magento_Cms's
+ * own chooser, as in its "CMS Static Block" widget.
+ */
+-->
+<widgets xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Widget:etc/widget.xsd">
+    <widget id="verity_personalisation_slot" class="Verity\Storefront\Block\Widget\Slot">
+        <label translate="true">Verity personalisation slot</label>
+        <description translate="true">A place on the page whose content Verity can personalise</description>
+        <parameters>
+            <parameter name="handle" xsi:type="text" visible="true" required="true" sort_order="10">
+                <label translate="true">Slot handle</label>
+                <description translate="true">Letters, digits, - and _ only, at most 64 characters. The same handle as in the Verity campaign.</description>
+            </parameter>
+            <parameter name="block_id" xsi:type="block" visible="true" required="false" sort_order="20">
+                <label translate="true">Default block</label>
+                <description translate="true">Shown to every visitor without a variant. Optional.</description>
+                <block class="Magento\Cms\Block\Adminhtml\Block\Widget\Chooser">
+                    <data>
+                        <item name="button" xsi:type="array">
+                            <item name="open" xsi:type="string" translate="true">Select Block...</item>
+                        </item>
+                    </data>
+                </block>
+            </parameter>
+        </parameters>
+    </widget>
+    <widget id="verity_personalisation_variant" class="Verity\Storefront\Block\Widget\Variant">
+        <label translate="true">Verity personalisation variant</label>
+        <description translate="true">One variant on the page Verity reads its variants from</description>
+        <parameters>
+            <parameter name="variant_key" xsi:type="text" visible="true" required="true" sort_order="10">
+                <label translate="true">Variant key</label>
+                <description translate="true">Letters, digits, - and _ only, at most 128 characters. Unique on the page.</description>
+            </parameter>
+            <parameter name="label" xsi:type="text" visible="true" required="false" sort_order="20">
+                <label translate="true">Label</label>
+                <description translate="true">The name Verity shows for this variant. At most 200 characters.</description>
+            </parameter>
+            <parameter name="block_id" xsi:type="block" visible="true" required="true" sort_order="30">
+                <label translate="true">Block</label>
+                <block class="Magento\Cms\Block\Adminhtml\Block\Widget\Chooser">
+                    <data>
+                        <item name="button" xsi:type="array">
+                            <item name="open" xsi:type="string" translate="true">Select Block...</item>
+                        </item>
+                    </data>
+                </block>
+            </parameter>
+        </parameters>
+    </widget>
+</widgets>

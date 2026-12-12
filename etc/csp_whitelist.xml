@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright (c) 2026 Verity. Licensed under the MIT License.
+ *
+ * Production hosts only. The hashes are the sha256 of TagAttributes::PIXEL_STUB
+ * and TagAttributes::SLOT_STUB (script-src) and TagAttributes::SLOT_CSS
+ * (style-src); Magento sends hashes only on pages where inline code is off for
+ * that directive (the checkout's scripts), so they never cancel 'unsafe-inline'
+ * elsewhere.
+ */
+-->
+<csp_whitelist xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+               xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Csp:etc/csp_whitelist.xsd">
+    <policies>
+        <policy id="script-src">
+            <values>
+                <value id="verity-pixel-host" type="host">https://px.vrtdg.com</value>
+                <value id="verity-search-host" type="host">https://search.vrtdg.com</value>
+                <value id="verity-pixel-stub" type="hash"
+                       algorithm="sha256">pICYNCWGdBmpfFVR32g+AUDDKRUPeNjxdogDbdXJYaE=</value>
+                <value id="verity-slot-stub" type="hash"
+                       algorithm="sha256">NXpFm3doEgo0DniWwxCI5WVjZGnHmtrsqp4ufX1tqSg=</value>
+            </values>
+        </policy>
+        <policy id="style-src">
+            <values>
+                <value id="verity-slot-css" type="hash"
+                       algorithm="sha256">yoGYbsISO5wXvOhi9SDh6UMZzkY6Ujk1zJBp4NQf/KE=</value>
+            </values>
+        </policy>
+        <policy id="connect-src">
+            <values>
+                <value id="verity-pixel-host" type="host">https://px.vrtdg.com</value>
+                <value id="verity-search-host" type="host">https://search.vrtdg.com</value>
+            </values>
+        </policy>
+    </policies>
+</csp_whitelist>

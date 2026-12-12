@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright (c) 2026 Verity. Licensed under the MIT License.
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <verity_storefront>
+            <general>
+                <site_key/>
+            </general>
+            <search>
+                <enabled>0</enabled>
+                <selector/>
+            </search>
+            <pixel>
+                <enabled>0</enabled>
+                <consent_mode>auto</consent_mode>
+                <consent_purpose>marketing</consent_purpose>
+                <onetrust_analytics/>
+                <onetrust_marketing/>
+            </pixel>
+            <advanced>
+                <environment>production</environment>
+            </advanced>
+        </verity_storefront>
+    </default>
+</config>

@@ -1,0 +1,22 @@
+<?php
+/**
+ * Copyright (c) 2026 Verity. Licensed under the MIT License.
+ */
+
+/**
+ * A personalisation variant: exactly
+ * `<div data-vrt-variant="KEY" data-vrt-label="LABEL">CONTENT</div>`, the label
+ * attribute only when the label is not empty. The block renders this only for a
+ * valid key with content.
+ *
+ * @var \Verity\Storefront\Block\Widget\Variant $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+
+$label = $block->getLabel();
+?>
+<div data-vrt-variant="<?= $escaper->escapeHtmlAttr($block->getVariantKey()) ?>"<?php
+if ($label !== ''):
+    ?> data-vrt-label="<?= $escaper->escapeHtmlAttr($label) ?>"<?php
+endif;
+?>><?= /* @noEscape */ $block->getContentHtml() ?></div><?php

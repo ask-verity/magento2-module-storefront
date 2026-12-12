@@ -1,0 +1,15 @@
+<?php
+/**
+ * Copyright (c) 2026 Verity. Licensed under the MIT License.
+ */
+
+/**
+ * A personalisation slot: exactly `<div data-vrt-slot="HANDLE">DEFAULT</div>`, the
+ * same bytes for every visitor. The block renders this only for a valid handle.
+ *
+ * @var \Verity\Storefront\Block\Widget\Slot $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+?>
+<div data-vrt-slot="<?= $escaper->escapeHtmlAttr($block->getHandle()) ?>"><?=
+/* @noEscape */ $block->getContentHtml() ?></div><?php
